@@ -1,0 +1,45 @@
+/* Global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-100 text-gray-900;
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  @apply text-blue-600 hover:text-blue-800;
+}
+
+header, footer {
+  @apply bg-white shadow-md;
+}
+
+main {
+  @apply p-4;
+}
+
+button {
+  @apply px-4 py-2 rounded-md text-white bg-blue-500 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400;
+}
+
+input, textarea, select {
+  @apply border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400;
+}
+
+.container {
+  @apply mx-auto max-w-7xl;
+}
+
+.hidden {
+  @apply hidden;
+}
+
+.flex {
+  @apply flex;
+}
+
+.grid {
+  @apply grid;
+}

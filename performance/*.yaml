@@ -1,0 +1,40 @@
+load_balancer:
+  type: aws
+  config:
+    auto_scaling:
+      min_instances: 2
+      max_instances: 10
+    health_check:
+      path: '/health'
+      interval: 30
+
+cdn:
+  provider: aws_cloudfront
+  config:
+    origins:
+      - domain_name: 'example-bucket.s3.amazonaws.com'
+    default_cache_behavior:
+      target_origin_id: 'S3-origin'
+      viewer_protocol_policy: 'redirect-to-https'
+
+monitoring:
+  provider: aws_cloudwatch
+  metrics:
+    - name: CPUUtilization
+      statistic: Average
+      period: 60
+      threshold: 70
+      comparison_operator: GreaterThanThreshold
+    - name: Latency
+      statistic: Average
+      period: 60
+      threshold: 1
+      comparison_operator: GreaterThanThreshold
+
+performance_testing:
+  tool: locust
+  config:
+    host: 'http://api.example.com'
+    users: 100
+    spawn_rate: 10
+    duration: '5m'

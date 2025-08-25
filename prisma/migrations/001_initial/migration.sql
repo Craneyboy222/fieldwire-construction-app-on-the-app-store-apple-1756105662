@@ -1,0 +1,106 @@
+/* Initial migration */
+
+CREATE TABLE Users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    full_name VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Projects (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    user_id INT REFERENCES Users(id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Tasks (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    project_id INT REFERENCES Projects(id) ON DELETE CASCADE,
+    assigned_to INT REFERENCES Users(id),
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Blueprints (
+    id SERIAL PRIMARY KEY,
+    project_id INT REFERENCES Projects(id) ON DELETE CASCADE,
+    file_url VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Photos (
+    id SERIAL PRIMARY KEY,
+    task_id INT REFERENCES Tasks(id) ON DELETE CASCADE,
+    file_url VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Files (
+    id SERIAL PRIMARY KEY,
+    task_id INT REFERENCES Tasks(id) ON DELETE CASCADE,
+    file_url VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Reports (
+    id SERIAL PRIMARY KEY,
+    project_id INT REFERENCES Projects(id) ON DELETE CASCADE,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Issues (
+    id SERIAL PRIMARY KEY,
+    project_id INT REFERENCES Projects(id) ON DELETE CASCADE,
+    description TEXT NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'open',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE RFIs (
+    id SERIAL PRIMARY KEY,
+    project_id INT REFERENCES Projects(id) ON DELETE CASCADE,
+    question TEXT NOT NULL,
+    answer TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Submittals (
+    id SERIAL PRIMARY KEY,
+    project_id INT REFERENCES Projects(id) ON DELETE CASCADE,
+    document_url VARCHAR(255) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Schedules (
+    id SERIAL PRIMARY KEY,
+    project_id INT REFERENCES Projects(id) ON DELETE CASCADE,
+    start_date DATE NOT NULL,
+    end_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Roles (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50) UNIQUE NOT NULL
+);
+
+CREATE TABLE Notifications (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES Users(id) ON DELETE CASCADE,
+    message TEXT NOT NULL,
+    read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE UserRoles (
+    user_id INT REFERENCES Users(id) ON DELETE CASCADE,
+    role_id INT REFERENCES Roles(id) ON DELETE CASCADE,
+    PRIMARY KEY (user_id, role_id)
+);

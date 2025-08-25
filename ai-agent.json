@@ -1,0 +1,10 @@
+{
+  "agent": {
+    "version": "1.0",
+    "capabilities": ["naturalLanguageProcessing", "predictiveAnalytics"],
+    "dataSources": ["internal", "externalApis"],
+    "performance": {
+      "responseTime": "<200ms"
+    }
+  }
+}

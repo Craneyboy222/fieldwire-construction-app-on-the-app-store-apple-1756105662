@@ -1,0 +1,36 @@
+/* Component styles */
+.card {
+  @apply bg-white shadow-lg rounded-lg p-6;
+}
+
+.modal {
+  @apply fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50;
+}
+
+.modal-content {
+  @apply bg-white rounded-lg p-8 shadow-xl;
+}
+
+.navbar {
+  @apply bg-gray-800 text-white flex items-center justify-between p-4;
+}
+
+.nav-link {
+  @apply text-gray-300 hover:text-white;
+}
+
+.sidebar {
+  @apply bg-gray-900 text-white w-64 fixed h-full;
+}
+
+.table {
+  @apply w-full bg-white border-collapse;
+}
+
+.table th, .table td {
+  @apply border px-4 py-2;
+}
+
+.table th {
+  @apply bg-gray-200;
+}
